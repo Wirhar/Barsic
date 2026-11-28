@@ -1,0 +1,72 @@
+<?xmt version="1.0" encoding="utf-8" ?>
+<menu
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:android="http://schemas.android.com/apk/res/android"
+>
+
+<item
+android:title="Back"
+android:id="@+id/back"/>
+<item
+android:title="Главная"
+android:id="@+id/main"/>
+<item
+android:title="Главы"
+android:id="@+id/ac_oc"/>
+
+<item
+android:title="Глава"
+android:id="@+id/ac"/>
+<item
+android:title="Пример"
+android:id="@+id/ac_0"/>
+<item
+android:title="Задание №1"
+android:id="@+id/ac_1"/>
+<item
+android:title="Задание №2"
+android:id="@+id/ac_2"/>
+<item
+android:title="Задание №3"
+android:id="@+id/ac_3"/>
+<item
+android:title="Задание №4"
+android:id="@+id/ac_4"/>
+<item
+android:title="Задание №5"
+android:id="@+id/ac_5"/>
+<item
+android:title="Задание №6"
+android:id="@+id/ac_6"/>
+<item
+android:title="Задание №7"
+android:id="@+id/ac_7"/>
+<item
+android:title="Задание №8"
+android:id="@+id/ac_8"/>
+<item
+android:title="Задание №9"
+android:id="@+id/ac_9"/>
+<item
+android:title="Задание №10"
+android:id="@+id/ac_10"/>
+<item
+android:title="Задание №11"
+android:id="@+id/ac_11"/>
+<item
+android:title="Задание №12"
+android:id="@+id/ac_12"/>
+<item
+android:title="Задание №13"
+android:id="@+id/ac_13"/>
+<item
+android:title="Задание №14"
+android:id="@+id/ac_14"/>
+<item
+android:title="Задание №15"
+android:id="@+id/ac_15"/>
+<item
+android:title="Задание №16"
+android:id="@+id/ac_16"/>
+
+</menu>

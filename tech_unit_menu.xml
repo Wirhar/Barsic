@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menu_add_tech_unit"
+        android:icon="@android:drawable/ic_menu_add"
+        android:title="➕ Добавить"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/menu_refresh"
+        android:icon="@android:drawable/ic_menu_revert"
+        android:title="🔄 Обновить"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_backup_tech_units"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="💾 Бэкап"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_restore_tech_units"
+        android:icon="@android:drawable/ic_menu_upload"
+        android:title="📂 Восстановить"
+        app:showAsAction="never" />
+
+</menu>

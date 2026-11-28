@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menu_refresh"
+        android:icon="@android:drawable/ic_menu_revert"
+        android:title="🔄 Обновить"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/menu_paste"
+        android:icon="@android:drawable/ic_menu_attachment"
+        android:title="📋 Вставить"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/menu_clear_clipboard"
+        android:title="🧹 Очистить буфер"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_backup"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="💾 Бэкап/Восстановление"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_cancel_backup"
+        android:icon="@android:drawable/ic_menu_close_clear_cancel"
+        android:title="⏹️ Отмена бэкапа"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_trash"
+        android:icon="@android:drawable/ic_menu_delete"
+        android:title="🗑️ Корзина"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_create_folder"
+        android:icon="@android:drawable/ic_menu_add"
+        android:title="📁 Создать папку"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/copyfrom_folder"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="📂 Копировать из внешней папки"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_show_hidden"
+        android:title="👁️ Показать скрытые"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_go_home"
+        android:icon="@android:drawable/ic_menu_home"
+        android:title="🏠 Корень приложения"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_go_downloads"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="📥 Загрузки приложения"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_sort_name"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="📊 Сортировка по имени"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_sort_date"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="📊 Сортировка по дате"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_sort_size"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="📊 Сортировка по размеру"
+        app:showAsAction="never" />
+
+</menu>

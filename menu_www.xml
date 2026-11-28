@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<menu
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+>
+
+    <!-- ГРУППА 1: Навигация -->
+<item
+    android:title="🧭 Навигация">
+    <menu>
+        <item
+            android:title="◀ Назад"
+            android:id="@+id/back"/>
+        <item
+            android:title="▶ Вперёд"
+            android:id="@+id/action_settings"/>
+        <item
+            android:title="🔄 Перезагрузить"
+            android:id="@+id/ac_3"/>
+        <item
+            android:title="🏠 Главная (стартовая)"
+            android:id="@+id/main"/>
+        <item
+            android:title="🏠 Главное меню"
+            android:id="@+id/main_menu"/>
+        <item
+            android:title="⚡ Переключить режим"
+            android:id="@+id/recreate_db"/>
+    </menu>
+</item>
+
+<!-- 🆕 ГРУППА 6: Сеть и локация -->
+<item
+    android:title="🌐 Сеть и локация">
+    <menu>
+        <item
+            android:id="@+id/action_toggle_fake_ip"
+            android:title="🌐 Включить Fake IP"
+            android:checkable="true"
+            android:checked="false"/>
+        <item
+            android:id="@+id/action_toggle_fake_location"
+            android:title="📍 Включить Fake Location"
+            android:checkable="true"
+            android:checked="false"/>
+        <item
+            android:id="@+id/action_set_location"
+            android:title="📍 Выбрать локацию"/>
+        <item
+            android:id="@+id/action_reset_network"
+            android:title="🔄 Сбросить сетевые настройки"/>
+    </menu>
+</item>
+
+    <!-- ГРУППА 2: Закладки -->
+    <item
+        android:title="⭐ Закладки">
+        <menu>
+            <item
+                android:title="⭐ Сохранить текущую"
+                android:id="@+id/ac_2"/>
+            <item
+                android:title="📋 Сохранённые страницы"
+                android:id="@+id/saved_pages_list"/>
+            <item
+                android:title="📋 Список URL"
+                android:id="@+id/url_list"/>
+            <item
+                android:title="➕ Сохранить в список URL"
+                android:id="@+id/save_to_url_list"/>
+        </menu>
+    </item>
+
+    <!-- ГРУППА 3: Данные -->
+    <item
+        android:title="📊 Данные">
+        <menu>
+            <item
+    android:id="@+id/action_toggle_long_press_menu"
+    android:title="📋 Меню по долгому нажатию"
+    android:checkable="true"
+    android:checked="true"/>
+            <item
+                android:title="📜 История"
+                android:id="@+id/History"/>
+            <item
+                android:title="📂 Файловый менеджер"
+                android:id="@+id/www"/>
+            <item
+                android:id="@+id/action_passwords"
+                android:icon="@android:drawable/ic_lock_lock"
+                android:title="🔐 Пароли"
+                app:showAsAction="never"/>
+        </menu>
+    </item>
+
+    <!-- ГРУППА 4: Камера -->
+<item
+    android:title="📷 Камера">
+    <menu>
+        <item
+            android:title="🎥 Включить камеру"
+            android:id="@+id/action_enable_camera"/>
+        <item
+            android:title="🔄 Переключить камеру"
+            android:id="@+id/action_switch_camera"/>
+        <item
+            android:title="🔄 Сбросить камеру (перезапросить)"
+            android:id="@+id/action_reset_camera"/>
+        <!-- 🆕 ПОДМЕНЮ ДЛЯ ПОДМЕНЫ КАМЕРЫ -->
+        <item
+            android:title="📁 Подменить камеру">
+            <menu>
+                <item
+                    android:id="@+id/action_replace_camera_image"
+                    android:title="🖼️ Изображение (из файлов)"/>
+                <item
+                    android:id="@+id/action_replace_camera_video"
+                    android:title="🎬 Видео (из файлов)"/>
+                <item
+                    android:id="@+id/action_replace_camera_color"
+                    android:title="🎨 Цветной фон"/>
+                <item
+                    android:id="@+id/action_replace_camera_emoji"
+                    android:title="😊 Emoji"/>
+                <!-- 🆕 НОВЫЕ ВАРИАНТЫ -->
+                <item
+                    android:id="@+id/action_replace_camera_webrtc"
+                    android:title="🔴 WebRTC с подменой трека"/>
+                <item
+                    android:id="@+id/action_replace_camera_virtual"
+                    android:title="📱 Виртуальная камера (системная)"/>
+                <item
+                    android:id="@+id/action_replace_camera_off"
+                    android:title="❌ Отключить подмену"/>
+            </menu>
+        </item>
+    </menu>
+</item>
+
+    <!-- 🆕 ГРУППА 5: Блокировка спама -->
+    <item
+        android:title="🛡️ Блокировка спама">
+        <menu>
+            <item
+                android:id="@+id/action_spam_blocker"
+                android:title="🔘 Включить блокировку спама"
+                app:showAsAction="never"/>
+            <item
+                android:id="@+id/action_spam_alert"
+                android:title="⛔ Блокировать alert()"
+                android:checkable="true"
+                android:checked="true"
+                app:showAsAction="never"/>
+            <item
+                android:id="@+id/action_spam_confirm"
+                android:title="⛔ Блокировать confirm()"
+                android:checkable="true"
+                android:checked="true"
+                app:showAsAction="never"/>
+            <item
+                android:id="@+id/action_spam_prompt"
+                android:title="⛔ Блокировать prompt()"
+                android:checkable="true"
+                android:checked="true"
+                app:showAsAction="never"/>
+            <item
+                android:id="@+id/action_spam_popups"
+                android:title="⛔ Блокировать всплывающие окна"
+                android:checkable="true"
+                android:checked="true"
+                app:showAsAction="never"/>
+            <item
+                android:id="@+id/action_spam_notifications"
+                android:title="⛔ Блокировать уведомления"
+                android:checkable="true"
+                android:checked="false"
+                app:showAsAction="never"/>
+            <item
+                android:id="@+id/action_spam_anti_spam_timer"
+                android:title="🕐 Анти-спам таймер (1 диалог/3 сек)"
+                android:checkable="true"
+                android:checked="true"
+                app:showAsAction="never"/>
+            <item
+                android:id="@+id/action_spam_whitelist"
+                android:title="📋 Белый список доменов"
+                app:showAsAction="never"/>
+            <item
+    android:id="@+id/action_spam_window_open"
+    android:title="⛔ Блокировать window.open()"
+    android:checkable="true"
+    android:checked="true"
+    app:showAsAction="never"/>
+<item
+    android:id="@+id/action_spam_redirects"
+    android:title="⛔ Блокировать редиректы"
+    android:checkable="true"
+    android:checked="true"
+    app:showAsAction="never"/>
+<item
+    android:id="@+id/action_spam_overlays"
+    android:title="⛔ Удалять overlay-рекламу"
+    android:checkable="true"
+    android:checked="true"
+    app:showAsAction="never"/>
+<item
+    android:id="@+id/action_spam_beforeunload"
+    android:title="⛔ Блокировать beforeunload"
+    android:checkable="true"
+    android:checked="true"
+    app:showAsAction="never"/>
+<item
+    android:id="@+id/action_spam_notification_api"
+    android:title="⛔ Блокировать Notification API"
+    android:checkable="true"
+    android:checked="true"
+    app:showAsAction="never"/>
+<item
+    android:id="@+id/action_spam_fullscreen"
+    android:title="⛔ Блокировать захват fullscreen"
+    android:checkable="true"
+    android:checked="true"
+    app:showAsAction="never"/>
+<item
+    android:id="@+id/action_spam_fake_video"
+    android:title="⛔ Удалять фейковые видео"
+    android:checkable="true"
+    android:checked="true"
+    app:showAsAction="never"/>
+<item
+    android:id="@+id/action_spam_push"
+    android:title="⛔ Блокировать Push-подписки"
+    android:checkable="true"
+    android:checked="true"
+    app:showAsAction="never"/>
+        </menu>
+    </item>
+
+</menu>

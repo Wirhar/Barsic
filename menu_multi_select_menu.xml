@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_rename"
+        android:icon="@android:drawable/ic_menu_edit"
+        android:title="✏️ Переименовать"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_delete"
+        android:icon="@android:drawable/ic_menu_delete"
+        android:title="🗑️ Удалить"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_move"
+        android:icon="@android:drawable/ic_menu_send"
+        android:title="📁 Переместить"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_copy_clipboard"
+        android:icon="@android:drawable/ic_menu_copy"
+        android:title="📋 Копировать"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_cut_clipboard"
+        android:icon="@android:drawable/ic_menu_cut"
+        android:title="✂️ Вырезать"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_copy_external"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="💾 Скопировать во внешнее"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_select_all"
+        android:icon="@android:drawable/ic_menu_edit"
+        android:title="✅ Выбрать всё"
+        app:showAsAction="never" />
+
+</menu>

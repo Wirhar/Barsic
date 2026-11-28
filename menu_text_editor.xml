@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_save"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="Сохранить"
+        app:showAsAction="ifRoom"/>
+
+    <item
+        android:id="@+id/action_search"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="Поиск"
+        app:showAsAction="ifRoom"/>
+
+    <item
+        android:id="@+id/action_open"
+        android:icon="@android:drawable/ic_menu_archive"
+        android:title="Открыть файл"
+        app:showAsAction="ifRoom"/>
+
+    <item
+        android:id="@+id/action_info"
+        android:icon="@android:drawable/ic_menu_info_details"
+        android:title="Информация"
+        app:showAsAction="never"/>
+
+    <item
+        android:id="@+id/action_save_as"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="Сохранить как..."
+        app:showAsAction="never"/>
+
+    <item
+        android:id="@+id/action_rename"
+        android:icon="@android:drawable/ic_menu_edit"
+        android:title="Переименовать"
+        app:showAsAction="never"/>
+
+    <item
+        android:id="@+id/action_viewer"
+        android:icon="@android:drawable/ic_menu_view"
+        android:title="Просмотр (HTML)"
+        app:showAsAction="never"/>
+
+</menu>

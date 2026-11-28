@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto">
+<item
+android:id="@+id/action_delete"
+android:title="🗑️ Удалить"
+app:showAsAction="ifRoom" />
+<item
+android:id="@+id/action_share"
+android:title="📤 Поделиться"
+app:showAsAction="ifRoom" />
+<item
+    android:id="@+id/action_select"
+    android:title="✅ Выбрать"
+    app:showAsAction="ifRoom" />
+<item
+android:id="@+id/action_info"
+android:title="ℹ️ Информация"
+app:showAsAction="never" />
+<item
+android:id="@+id/action_copy_path"
+android:title="📋 Копировать путь"
+app:showAsAction="never" />
+<item
+android:id="@+id/action_open_with"
+android:title="🌐 Открыть в другом приложении"
+app:showAsAction="never" />
+</menu>
