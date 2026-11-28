@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "OAuth Token Extractor",
+  "version": "1.0",
+  "permissions": ["nativeMessaging", "webRequest", "webRequestBlocking", "tabs"],
+  "content_scripts": [
+    {
+      "matches": ["*://accounts.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  }
+}
