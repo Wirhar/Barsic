@@ -1,0 +1,58 @@
+<resources>
+<string name="app_name">Barsic</string>
+
+<string-array name="oc_android">
+<item>Глава №20</item>
+<item>Глава №21</item>
+<item>Глава №22</item>
+<item>Глава №23</item>
+<item>Глава №24</item>
+<item>Глава №25</item>
+<item>Глава №26</item>
+<item>Глава №27</item>
+<item>Глава №28</item>
+<item>Глава №29</item>
+<item>Глава №30</item>
+</string-array>
+    
+    <string name="motor_calculator_title">Расчёт номинального тока двигателя</string>
+<string name="motor_power_label">Мощность (кВт)</string>
+<string name="motor_voltage_label">Напряжение (В)</string>
+<string name="motor_efficiency_label">КПД (η, %)</string>
+<string name="motor_cosphi_label">Коэффициент мощности (cos φ)</string>
+<string name="motor_type_label">Тип двигателя</string>
+<string name="motor_startup_label">Коэффициент пускового тока</string>
+<string name="motor_overload_label">Коэффициент перегрузки</string>
+<string name="btn_calculate">⚡ Рассчитать</string>
+<!-- strings.xml -->
+<string name="reducer_connection_type">Тип соединения</string>
+<string name="reducer_output_shaft_diameter">Диаметр выходного вала, мм</string>
+<string name="reducer_mounting_distance">Межосевое расстояние, мм</string>
+<string name="reducer_mounting_type">Тип монтажа моторедуктора</string>
+<string name="transmission_type_reducer">Моторедуктор</string>
+    
+    <!-- Заголовки активностей -->
+    <string name="calculator_title">Калькулятор</string>
+    <string name="work_time_title">Калькулятор времени</string>
+    <string name="motor_current_title">Расчёт тока двигателя</string>
+    <string name="cable_title">Расчёт сечения кабеля</string>
+    <string name="base_converter_title">Конвертер систем счисления</string>
+    <string name="fraction_converter_title">Конвертер дробей</string>
+    <string name="unit_converter_title">Конвертер единиц измерения</string>
+    <string name="lighting_title">Расчёт освещения</string>
+    <string name="motor_editor_title">Редактирование двигателя</string>
+    <string name="motor_list_title">Электродвигателя</string>
+    <string name="tech_unit_title">Технологические единицы</string>
+    <string name="tech_unit_editor_title">Редактирование технологической единицы</string>
+    <string name="calendar_title">Календарь</string>
+    <string name="diary_title">Ежедневник</string>
+    <string name="diary_add_event_title">Создание записи</string>
+    <string name="password_manager_title">Пароли</string>
+    <string name="file_explorer_title">Файловый менеджер</string>
+    
+<!-- Web Client ID для нативной авторизации -->
+<string name="default_web_client_id">604391490012-ghh6blunjur4uqu445mc7hip6j6f5omf.apps.googleusercontent.com</string>
+
+<!-- Android Client ID для Custom Tabs (если нужно) -->
+<string name="default_android_client_id">604391490012-ghh6blunjur4uqu445mc7hip6j6f5omf.apps.googleusercontent.com</string>
+</resources>

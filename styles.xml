@@ -1,0 +1,34 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+<!-- Base application theme. -->
+<style name="PrimaryActionButton" parent="Theme.AppCompat.Light">
+    <item name="colorAccent">@color/colorPrimary</item>
+</style>
+
+<style name="TextEditorTheme" parent="Theme.AppCompat.DayNight.DarkActionBar">
+    <item name="windowActionBar">false</item>
+    <item name="windowNoTitle">true</item>
+    <item name="colorPrimary">#16213e</item>
+    <item name="colorPrimaryDark">#0f3460</item>
+    <item name="colorAccent">#4285f4</item>
+    <item name="android:windowBackground">#1a1a2e</item>
+</style>
+
+<style name="CalculatorButton">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_height">match_parent</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:backgroundTint">#3A3A5A</item>
+    <item name="android:textColor">#FFFFFF</item>
+    <item name="android:textSize">24sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="android:padding">8dp</item>
+    <item name="android:foreground">?android:attr/selectableItemBackground</item>
+    <item name="android:background">@drawable/calculator_button_bg</item>
+    <item name="android:minHeight">48dp</item>
+</style>
+    <style name="CalculatorButtonSmall" parent="CalculatorButton">
+    <item name="android:textSize">14sp</item>
+    <item name="android:padding">4dp</item>
+</style>
+</resources>
