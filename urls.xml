@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<urls>
+	<user>
+		<name>rutube</name>
+		<url>https://rutube.ru/shorts</url>
+	</user>
+	<user>
+		<name>dzen</name>
+		<url>https://ya.ru/search/touch/?text=dzen</url>
+	</user>
+	<user>
+		<name>ya</name>
+		<url>https://ya.ru/?from=serp_footer_embedded</url>
+	</user>
+	<user>
+		<name>rbc</name>
+		<url>https://www.rbc.ru/quote/ticker/101040</url>
+	</user>
+</urls>
