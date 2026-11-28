@@ -1,0 +1,164 @@
+[
+  {
+    "artifactId": "constraintlayout",
+    "excludes": [],
+    "groupId": "androidx.constraintlayout",
+    "versionName": "2.1.4"
+  },
+  {
+    "artifactId": "cardview",
+    "excludes": [],
+    "groupId": "androidx.cardview",
+    "versionName": "1.0.0"
+  },
+  {
+    "artifactId": "recyclerview",
+    "excludes": [],
+    "groupId": "androidx.recyclerview",
+    "versionName": "1.3.2"
+  },
+  {
+    "artifactId": "material",
+    "excludes": [],
+    "groupId": "com.google.android.material",
+    "versionName": "1.4.0"
+  },
+  {
+    "artifactId": "viewpager2",
+    "excludes": [],
+    "groupId": "androidx.viewpager2",
+    "versionName": "1.0.0"
+  },
+  {
+    "artifactId": "okhttp",
+    "excludes": [],
+    "groupId": "com.squareup.okhttp3",
+    "versionName": "4.11.0"
+  },
+  {
+    "artifactId": "logging-interceptor",
+    "excludes": [],
+    "groupId": "com.squareup.okhttp3",
+    "versionName": "4.11.0"
+  },
+  {
+    "artifactId": "gson",
+    "excludes": [],
+    "groupId": "com.google.code.gson",
+    "versionName": "2.10.1"
+  },
+  {
+    "artifactId": "jsoup",
+    "excludes": [],
+    "groupId": "org.jsoup",
+    "versionName": "1.17.2"
+  },
+  {
+    "artifactId": "play-services-auth",
+    "excludes": [],
+    "groupId": "com.google.android.gms",
+    "versionName": "21.2.0"
+  },
+  {
+    "artifactId": "play-services-base",
+    "excludes": [],
+    "groupId": "com.google.android.gms",
+    "versionName": "18.5.0"
+  },
+  {
+    "artifactId": "browser",
+    "excludes": [],
+    "groupId": "androidx.browser",
+    "versionName": "1.8.0"
+  },
+  {
+    "artifactId": "security-crypto",
+    "excludes": [],
+    "groupId": "androidx.security",
+    "versionName": "1.1.0-alpha06"
+  },
+  {
+    "artifactId": "webkit",
+    "excludes": [],
+    "groupId": "androidx.webkit",
+    "versionName": "1.9.0"
+  },
+  {
+    "artifactId": "appauth",
+    "excludes": [],
+    "groupId": "net.openid.appauth",
+    "versionName": "0.11.1"
+  },
+  {
+    "artifactId": "timber",
+    "excludes": [],
+    "groupId": "com.jakewharton.timber",
+    "versionName": "5.0.1"
+  },
+  {
+    "artifactId": "javax.annotation-api",
+    "excludes": [],
+    "groupId": "javax.annotation",
+    "versionName": "1.3.2"
+  },
+  {
+    "artifactId": "appcompat",
+    "excludes": [],
+    "groupId": "androidx.appcompat",
+    "versionName": "1.6.1"
+  },
+  {
+    "artifactId": "activity-ktx",
+    "excludes": [],
+    "groupId": "androidx.activity",
+    "versionName": "1.8.0"
+  },
+  {
+    "artifactId": "kotlin-stdlib",
+    "excludes": [],
+    "groupId": "org.jetbrains.kotlin",
+    "versionName": "1.9.0"
+  },
+  {
+    "artifactId": "kotlin-stdlib-common",
+    "excludes": [],
+    "groupId": "org.jetbrains.kotlin",
+    "versionName": "1.9.0"
+  },
+  {
+    "artifactId": "kotlin-stdlib-jdk8",
+    "excludes": [],
+    "groupId": "org.jetbrains.kotlin",
+    "versionName": "1.9.0"
+  },
+  {
+    "artifactId": "kotlin-stdlib-jdk7",
+    "excludes": [],
+    "groupId": "org.jetbrains.kotlin",
+    "versionName": "1.9.0"
+  },
+  {
+    "artifactId": "geckoview",
+    "excludes": [],
+    "groupId": "org.mozilla.geckoview",
+    "versionName": "125.0.202405221648"
+  },
+  {
+    "artifactId": "jsoup",
+    "excludes": [],
+    "groupId": "org.jsoup",
+    "versionName": "1.18.3"
+  },
+  {
+    "artifactId": "wpeview",
+    "excludes": [],
+    "groupId": "org.wpewebkit",
+    "versionName": "1.0.0"
+  },
+  {
+    "artifactId": "webkit",
+    "excludes": [],
+    "groupId": "androidx.webkit",
+    "versionName": "1.7.0"
+  }
+]
