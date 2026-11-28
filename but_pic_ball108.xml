@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <selector xmlns:android="http://schemas.android.com/apk/res/android"
+       android:exitFadeDuration="@android:integer/config_mediumAnimTime">
+     <item android:state_pressed="true">
+           <bitmap android:src="@drawable/ng_ball108yellow" /> <!-- pressed -->
+     </item>
+     <item android:state_focused="true">
+           <bitmap android:src="@drawable/ng_ball108red" /> <!-- focused -->
+     </item>
+       <item android:state_selected="true">
+             <bitmap android:src="@drawable/ic_cat" /> <!-- selected -->
+       </item>
+       <item>
+             <bitmap android:src="@drawable/rabbit72" /> <!-- default -->
+           </item> 
+ </selector>
