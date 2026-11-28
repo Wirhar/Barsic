@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.my.rnbarsic"
+    android:versionCode="1"
+    android:versionName="1.0"
+    tools:replace="android:minSdkVersion, android:targetSdkVersion, package, android:versionName">
+
+    <!-- Разрешения -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    
+    <!-- Для Android 12 и ниже -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
+    <!-- Для Android 13+ -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <meta-data
+        android:name="com.google.android.gms.version"
+        android:value="@integer/google_play_services_version" />
+
+    <meta-data
+        android:name="android.webkit.WebView.EnableSafeBrowsing"
+        android:value="true" />
+    <meta-data
+        android:name="android.webkit.WebView.MetricsOptOut"
+        android:value="true" />
+
+    <supports-screens
+        android:largeScreens="true"
+        android:normalScreens="true"
+        android:smallScreens="false"
+        android:xlargeScreens="true" />
+
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="34"
+        tools:overrideLibrary="androidx.navigation, androidx.appcompat, androidx.core, androidx.activity, androidx.fragment, androidx.lifecycle, androidx.profileinstaller, androidx.tracing, androidx.vectordrawable, androidx.customview, androidx.startup" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_cat"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApplication"
+        android:hardwareAccelerated="true"
+        android:largeHeap="true"
+        android:requestLegacyExternalStorage="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="true">
+
+        <!-- FileProvider -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.my.rnbarsic.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Активности -->
+        <activity android:name=".MainActivity" android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MAS_CalculatorActivity"
+            android:label="@string/calculator_title"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
+            android:parentActivityName=".MainActivity"/>
+        
+        <activity
+            android:name=".MAS_WorkTimeCalculatorActivity"
+            android:label="@string/work_time_title"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
+            android:parentActivityName=".MainActivity"/>
+
+        <activity
+            android:name=".MAS_MotorCurrentCalculatorActivity"
+            android:label="@string/motor_current_title"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
+            android:parentActivityName=".MainActivity"/>
+
+        <activity
+            android:name=".MAS_CableCalculatorActivity"
+            android:label="@string/cable_title"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
+            android:parentActivityName=".MainActivity"/>
+
+        <activity
+            android:name=".MAS_BaseConverterActivity"
+            android:label="@string/base_converter_title"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
+            android:parentActivityName=".MainActivity"/>
+
+        <activity
+            android:name=".MAS_FractionConverterActivity"
+            android:label="@string/fraction_converter_title"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
+            android:parentActivityName=".MainActivity"/>
+
+        <activity
+            android:name=".MAS_UnitConverterActivity"
+            android:label="@string/unit_converter_title"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
+            android:parentActivityName=".MainActivity"/>
+
+        <activity
+            android:name=".MAS_LightingCalculatorActivity"
+            android:label="@string/lighting_title"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
+            android:parentActivityName=".MainActivity"/>
+        
+        <activity
+            android:name=".MotorEditorActivity"
+            android:label="@string/motor_editor_title"
+            android:exported="false"
+            android:parentActivityName=".MotorListActivity"
+            android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"/>
+
+        <activity
+            android:name=".MotorListActivity"
+            android:label="@string/motor_list_title"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".TechUnitListActivity"
+            android:label="@string/tech_unit_title"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".TechUnitEditorActivity"
+            android:label="@string/tech_unit_editor_title"
+            android:exported="false"
+            android:parentActivityName=".TechUnitListActivity"
+            android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar" />
+
+        <activity
+            android:name=".CalendarActivity"
+            android:label="@string/calendar_title"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
+            android:parentActivityName=".MainActivity" />
+        
+        <receiver
+            android:name=".CalendarReminderReceiver"
+            android:exported="false" />
+
+        <activity
+    android:name=".MAS_VideoPlayerActivity"
+    android:configChanges="orientation|screenSize|keyboardHidden"
+    android:exported="true"
+    android:label="Видеоплеер"
+    android:screenOrientation="sensor"
+    android:theme="@style/Theme.AppCompat.NoActionBar"
+    android:parentActivityName=".MAS_FileExplorer" />
+
+        <activity
+            android:name=".MAS_History"
+            android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MAS_www"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:label=" "
+            android:exported="true"
+            android:screenOrientation="sensor"
+            android:hardwareAccelerated="true"
+            android:forceDarkAllowed="true"
+            android:theme="@style/Theme.MaterialComponents.DayNight.DarkActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="yourapp" android:host="callback" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.my.rnbarsic" android:host="oauth2callback" />
+            </intent-filter>
+        </activity>
+        
+        <activity
+            android:name=".DiaryActivity"
+            android:label="@string/diary_title"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:parentActivityName=".MainActivity" />
+    
+        <activity
+            android:name=".DiaryAddEventActivity"
+            android:label="@string/diary_add_event_title"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:parentActivityName=".DiaryActivity" />
+        
+        <activity android:name=".MAS_ContractProvider" android:exported="true" />
+        <activity android:name=".MAS_ContractProviderL" android:exported="true" />
+        <activity android:name=".RegistrationActivity" android:label="Registration" />
+        <activity android:name=".MAS_JavaScript" android:label="@string/app_name" />
+
+        <activity
+            android:name=".MAS_FileExplorer"
+            android:label="@string/file_explorer_title"
+            android:exported="true"
+            android:parentActivityName=".MAS_List"
+            android:configChanges="orientation|screenSize|keyboardHidden"/>
+        
+        <activity
+            android:name=".MAS_TextEditor"
+            android:theme="@style/TextEditorTheme"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:launchMode="singleTop" />
+        
+        <activity
+            android:name=".PasswordManagerActivity"
+            android:label="@string/password_manager_title"
+            android:exported="true"
+            android:parentActivityName=".MAS_www"
+            android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar" />
+
+        <activity 
+            android:name=".ImagePreviewActivity" 
+            android:theme="@style/Theme.AppCompat.NoActionBar" 
+            android:configChanges="orientation|screenSize" />
+        
+        <activity 
+            android:name=".JsonFileViewerActivity" 
+            android:theme="@style/Theme.AppCompat.NoActionBar" />
+
+        <activity
+            android:name=".OAuthRedirectActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" android:host="localhost" android:path="/oauth2callback" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" android:host="localhost" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.my.rnbarsic" android:host="oauth2callback" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="accounts.google.com" android:path="/gsi/transform" />
+            </intent-filter>
+        </activity>
+
+        <service android:name=".FloatingWindowService" />
+        <service
+            android:name=".DownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+    </application>
+
+    <queries>
+        <package android:name="com.android.chrome" />
+        <package android:name="com.google.android.apps.chrome" />
+    </queries>
+
+</manifest>
