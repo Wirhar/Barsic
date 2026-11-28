@@ -1,0 +1,640 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1a1a2e">
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#2a2a4a"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"/>
+
+    <!-- Вкладки -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="#222244">
+
+        <TextView
+            android:id="@+id/tabTotal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="📊 Суммарное"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:padding="12dp"
+            android:background="#333355"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView
+            android:id="@+id/tabCalculator"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="⏱ Калькулятор"
+            android:textColor="#888899"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:padding="12dp"
+            android:background="#222244"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView
+            android:id="@+id/tabDifference"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="📊 Разница"
+            android:textColor="#888899"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:padding="12dp"
+            android:background="#222244"
+            android:clickable="true"
+            android:focusable="true"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Вкладка 1: Суммарное время -->
+            <LinearLayout
+                android:id="@+id/totalMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📊 Расчёт суммарного времени"
+                    android:textColor="#88ccff"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- Время начала -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🕐 Время начала:"
+                    android:textColor="#AAAAAA"
+                    android:textSize="13sp"
+                    android:layout_marginBottom="4dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+
+                    <EditText
+                        android:id="@+id/totalStartHour"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:inputType="number"
+                        android:hint="ЧЧ"
+                        android:text="09"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#666688"
+                        android:background="#222244"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:maxLength="2"
+                        android:layout_marginEnd="4dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=":"
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        android:layout_marginEnd="4dp"/>
+
+                    <EditText
+                        android:id="@+id/totalStartMinute"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:inputType="number"
+                        android:hint="ММ"
+                        android:text="00"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#666688"
+                        android:background="#222244"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:maxLength="2"/>
+                </LinearLayout>
+
+                <!-- Время окончания -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🕐 Время окончания:"
+                    android:textColor="#AAAAAA"
+                    android:textSize="13sp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="4dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+
+                    <EditText
+                        android:id="@+id/totalEndHour"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:inputType="number"
+                        android:hint="ЧЧ"
+                        android:text="18"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#666688"
+                        android:background="#222244"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:maxLength="2"
+                        android:layout_marginEnd="4dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=":"
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        android:layout_marginEnd="4dp"/>
+
+                    <EditText
+                        android:id="@+id/totalEndMinute"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:inputType="number"
+                        android:hint="ММ"
+                        android:text="00"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#666688"
+                        android:background="#222244"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:maxLength="2"/>
+                </LinearLayout>
+
+                <!-- Количество человек -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="👥 Количество человек:"
+                    android:textColor="#AAAAAA"
+                    android:textSize="13sp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="4dp"/>
+
+                <EditText
+                    android:id="@+id/totalPeopleCount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:hint="Введите количество человек"
+                    android:text="1"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#666688"
+                    android:background="#222244"
+                    android:padding="12dp"/>
+
+                <!-- Кнопка рассчета -->
+                <Button
+                    android:id="@+id/btnTotalCalculate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="🧮 Рассчитать"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:backgroundTint="#34A853"
+                    android:padding="14dp"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="sans-serif-medium"/>
+
+                <!-- Результат -->
+                <TextView
+                    android:id="@+id/totalResult"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="#34A853"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:padding="16dp"
+                    android:background="#222244"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone"/>
+
+                <!-- Суммарный результат -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="📋 Общий итог сессии:"
+                    android:textColor="#88ccff"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:paddingTop="16dp"
+                    android:visibility="gone"/>
+
+                <TextView
+                    android:id="@+id/totalSumResult"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="#FFD700"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:padding="16dp"
+                    android:background="#333355"
+                    android:layout_marginTop="4dp"
+                    android:visibility="gone"/>
+
+                <!-- Кнопка сброса -->
+                <Button
+                    android:id="@+id/btnResetTotal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="🔄 Сбросить итог"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:backgroundTint="#FF6B6B"
+                    android:padding="12dp"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:visibility="gone"/>
+
+            </LinearLayout>
+
+            <!-- Вкладка 2: Калькулятор рабочего времени -->
+            <LinearLayout
+                android:id="@+id/calculatorMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- Время начала -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🕐 Время начала:"
+                    android:textColor="#88ccff"
+                    android:textSize="14sp"
+                    android:layout_marginBottom="4dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+
+                    <EditText
+                        android:id="@+id/startHour"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:inputType="number"
+                        android:hint="ЧЧ"
+                        android:text="09"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#666688"
+                        android:background="#222244"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:maxLength="2"
+                        android:layout_marginEnd="4dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=":"
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        android:layout_marginEnd="4dp"/>
+
+                    <EditText
+                        android:id="@+id/startMinute"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:inputType="number"
+                        android:hint="ММ"
+                        android:text="00"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#666688"
+                        android:background="#222244"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:maxLength="2"/>
+                </LinearLayout>
+
+                <!-- Время окончания -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🕐 Время окончания:"
+                    android:textColor="#88ccff"
+                    android:textSize="14sp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="4dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+
+                    <EditText
+                        android:id="@+id/endHour"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:inputType="number"
+                        android:hint="ЧЧ"
+                        android:text="18"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#666688"
+                        android:background="#222244"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:maxLength="2"
+                        android:layout_marginEnd="4dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=":"
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        android:layout_marginEnd="4dp"/>
+
+                    <EditText
+                        android:id="@+id/endMinute"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:inputType="number"
+                        android:hint="ММ"
+                        android:text="00"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#666688"
+                        android:background="#222244"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:maxLength="2"/>
+                </LinearLayout>
+
+                <!-- Перерыв -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="☕ Перерыв (мин):"
+                    android:textColor="#88ccff"
+                    android:textSize="14sp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="4dp"/>
+
+                <EditText
+                    android:id="@+id/breakMinutes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:hint="Введите минуты перерыва"
+                    android:text="0"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#666688"
+                    android:background="#222244"
+                    android:padding="12dp"/>
+
+                <Button
+                    android:id="@+id/btnCalculate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="🧮 Рассчитать"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:backgroundTint="#4285F4"
+                    android:padding="14dp"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="sans-serif-medium"/>
+
+                <TextView
+                    android:id="@+id/resultText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Результат: 8 ч 0 мин"
+                    android:textColor="#34A853"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:padding="16dp"
+                    android:background="#222244"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone"/>
+
+                <TextView
+                    android:id="@+id/detailResult"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="#888899"
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:background="#1a1a2e"
+                    android:layout_marginTop="4dp"/>
+
+            </LinearLayout>
+
+            <!-- Вкладка 3: Разница времени -->
+            <LinearLayout
+                android:id="@+id/differenceMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⏱ Разница между временами"
+                    android:textColor="#88ccff"
+                    android:textSize="14sp"
+                    android:layout_marginBottom="8dp"/>
+
+                <!-- Время 1 -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Время 1:"
+                    android:textColor="#AAAAAA"
+                    android:textSize="13sp"
+                    android:layout_marginBottom="4dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+
+                    <EditText
+                        android:id="@+id/time1Hour"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:inputType="number"
+                        android:hint="ЧЧ"
+                        android:text="09"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#666688"
+                        android:background="#222244"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:maxLength="2"
+                        android:layout_marginEnd="4dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=":"
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        android:layout_marginEnd="4dp"/>
+
+                    <EditText
+                        android:id="@+id/time1Minute"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:inputType="number"
+                        android:hint="ММ"
+                        android:text="00"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#666688"
+                        android:background="#222244"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:maxLength="2"/>
+                </LinearLayout>
+
+                <!-- Время 2 -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Время 2:"
+                    android:textColor="#AAAAAA"
+                    android:textSize="13sp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="4dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+
+                    <EditText
+                        android:id="@+id/time2Hour"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:inputType="number"
+                        android:hint="ЧЧ"
+                        android:text="18"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#666688"
+                        android:background="#222244"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:maxLength="2"
+                        android:layout_marginEnd="4dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=":"
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        android:layout_marginEnd="4dp"/>
+
+                    <EditText
+                        android:id="@+id/time2Minute"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:inputType="number"
+                        android:hint="ММ"
+                        android:text="00"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#666688"
+                        android:background="#222244"
+                        android:padding="12dp"
+                        android:gravity="center"
+                        android:maxLength="2"/>
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnCalcDifference"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="📊 Рассчитать разницу"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:backgroundTint="#FFA94D"
+                    android:padding="14dp"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="sans-serif-medium"/>
+
+                <TextView
+                    android:id="@+id/diffResult"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Разница: 0 ч 0 мин"
+                    android:textColor="#34A853"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:padding="16dp"
+                    android:background="#222244"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

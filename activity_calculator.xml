@@ -1,0 +1,693 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1a1a2e">
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#2a2a4a"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"/>
+
+    <!-- Дисплей и выражение -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#222244"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/calcExpression"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#888899"
+            android:textSize="14sp"
+            android:gravity="end"
+            android:minHeight="20dp"/>
+
+        <!-- Горизонтальный ScrollView для дисплея -->
+        <HorizontalScrollView
+            android:id="@+id/displayScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:scrollbars="horizontal"
+            android:overScrollMode="always"
+            android:fillViewport="true">
+
+            <TextView
+                android:id="@+id/calcDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical|end"
+                android:text="0"
+                android:textColor="#FFFFFF"
+                android:textSize="48sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:singleLine="true"
+                android:textIsSelectable="true"
+                android:paddingEnd="4dp"/>
+
+        </HorizontalScrollView>
+
+    </LinearLayout>
+
+    <!-- СТАНДАРТНЫЙ КАЛЬКУЛЯТОР -->
+    <LinearLayout
+        android:id="@+id/standardLayout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="8dp"
+        android:visibility="visible">
+
+        <!-- Строка 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <Button
+                android:id="@+id/btnClear"
+                style="@style/CalculatorButton"
+                android:text="C"
+                android:backgroundTint="#FF6B6B"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnDelete"
+                style="@style/CalculatorButton"
+                android:text="⌫"
+                android:backgroundTint="#FFA94D"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnPercent"
+                style="@style/CalculatorButton"
+                android:text="%"
+                android:backgroundTint="#4A4A6A"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnDivide"
+                style="@style/CalculatorButton"
+                android:text="÷"
+                android:backgroundTint="#4285F4"
+                android:layout_marginEnd="0dp"/>
+        </LinearLayout>
+
+        <!-- Строка 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <Button
+                android:id="@+id/btn7"
+                style="@style/CalculatorButton"
+                android:text="7"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn8"
+                style="@style/CalculatorButton"
+                android:text="8"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn9"
+                style="@style/CalculatorButton"
+                android:text="9"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnMultiply"
+                style="@style/CalculatorButton"
+                android:text="×"
+                android:backgroundTint="#4285F4"
+                android:layout_marginEnd="0dp"/>
+        </LinearLayout>
+
+        <!-- Строка 3 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <Button
+                android:id="@+id/btn4"
+                style="@style/CalculatorButton"
+                android:text="4"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn5"
+                style="@style/CalculatorButton"
+                android:text="5"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn6"
+                style="@style/CalculatorButton"
+                android:text="6"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnSubtract"
+                style="@style/CalculatorButton"
+                android:text="-"
+                android:backgroundTint="#4285F4"
+                android:layout_marginEnd="0dp"/>
+        </LinearLayout>
+
+        <!-- Строка 4 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <Button
+                android:id="@+id/btn1"
+                style="@style/CalculatorButton"
+                android:text="1"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn2"
+                style="@style/CalculatorButton"
+                android:text="2"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn3"
+                style="@style/CalculatorButton"
+                android:text="3"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnAdd"
+                style="@style/CalculatorButton"
+                android:text="+"
+                android:backgroundTint="#4285F4"
+                android:layout_marginEnd="0dp"/>
+        </LinearLayout>
+
+        <!-- Строка 5 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnSign"
+                style="@style/CalculatorButton"
+                android:text="±"
+                android:backgroundTint="#4A4A6A"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn0"
+                style="@style/CalculatorButton"
+                android:text="0"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnDecimal"
+                style="@style/CalculatorButton"
+                android:text="."
+                android:backgroundTint="#4A4A6A"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnEquals"
+                style="@style/CalculatorButton"
+                android:text="="
+                android:backgroundTint="#34A853"
+                android:layout_marginEnd="0dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ИНЖЕНЕРНЫЙ КАЛЬКУЛЯТОР -->
+    <LinearLayout
+        android:id="@+id/scientificLayout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="4dp"
+        android:visibility="gone">
+
+        <!-- Строка 1: Тригонометрические функции -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <Button
+                android:id="@+id/btnSin"
+                style="@style/CalculatorButton"
+                android:text="sin"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnCos"
+                style="@style/CalculatorButton"
+                android:text="cos"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnTan"
+                style="@style/CalculatorButton"
+                android:text="tan"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnAsin"
+                style="@style/CalculatorButton"
+                android:text="asin"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnAcos"
+                style="@style/CalculatorButton"
+                android:text="acos"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnAtan"
+                style="@style/CalculatorButton"
+                android:text="atan"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="0dp"/>
+        </LinearLayout>
+
+        <!-- Строка 2: Логарифмы и степени -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <Button
+                android:id="@+id/btnLog"
+                style="@style/CalculatorButton"
+                android:text="log10"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="12sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnLn"
+                style="@style/CalculatorButton"
+                android:text="ln"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnLog2"
+                style="@style/CalculatorButton"
+                android:text="log2"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnSquare"
+                style="@style/CalculatorButton"
+                android:text="x²"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnCube"
+                style="@style/CalculatorButton"
+                android:text="x³"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnSqrt"
+                style="@style/CalculatorButton"
+                android:text="√"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="18sp"
+                android:layout_marginEnd="0dp"/>
+        </LinearLayout>
+
+        <!-- Строка 3: Константы, факториал, обратное -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <Button
+                android:id="@+id/btnPi"
+                style="@style/CalculatorButton"
+                android:text="π"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="18sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnE"
+                style="@style/CalculatorButton"
+                android:text="e"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="18sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnFactorial"
+                style="@style/CalculatorButton"
+                android:text="x!"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnInverse"
+                style="@style/CalculatorButton"
+                android:text="1/x"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnCbrt"
+                style="@style/CalculatorButton"
+                android:text="∛"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="18sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnExp"
+                style="@style/CalculatorButton"
+                android:text="eˣ"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="0dp"/>
+        </LinearLayout>
+
+        <!-- Строка 4: Скобки и память -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <Button
+                android:id="@+id/btnLeftParen"
+                style="@style/CalculatorButton"
+                android:text="("
+                android:backgroundTint="#4A4A6A"
+                android:textSize="20sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnRightParen"
+                style="@style/CalculatorButton"
+                android:text=")"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="20sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnMC"
+                style="@style/CalculatorButton"
+                android:text="MC"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="12sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnMR"
+                style="@style/CalculatorButton"
+                android:text="MR"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="12sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnMS"
+                style="@style/CalculatorButton"
+                android:text="MS"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="12sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnMPlus"
+                style="@style/CalculatorButton"
+                android:text="M+"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="12sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnMMinus"
+                style="@style/CalculatorButton"
+                android:text="M-"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="12sp"
+                android:layout_marginEnd="0dp"/>
+        </LinearLayout>
+
+        <!-- Строка 5: Дополнительные функции -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <Button
+                android:id="@+id/btnPowerY"
+                style="@style/CalculatorButton"
+                android:text="xʸ"
+                android:backgroundTint="#4285F4"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnSquareRoot"
+                style="@style/CalculatorButton"
+                android:text="√x"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnTenPower"
+                style="@style/CalculatorButton"
+                android:text="10ˣ"
+                android:backgroundTint="#4A4A6A"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnClearSci"
+                style="@style/CalculatorButton"
+                android:text="C"
+                android:backgroundTint="#FF6B6B"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnDeleteSci"
+                style="@style/CalculatorButton"
+                android:text="⌫"
+                android:backgroundTint="#FFA94D"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnPercentSci"
+                style="@style/CalculatorButton"
+                android:text="%"
+                android:backgroundTint="#4A4A6A"
+                android:layout_marginEnd="0dp"/>
+        </LinearLayout>
+
+        <!-- Строка 6: Дополнительные функции -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <Button
+                android:id="@+id/btnDivideSci"
+                style="@style/CalculatorButton"
+                android:text="÷"
+                android:backgroundTint="#4285F4"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnMultiplySci"
+                style="@style/CalculatorButton"
+                android:text="×"
+                android:backgroundTint="#4285F4"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnSubtractSci"
+                style="@style/CalculatorButton"
+                android:text="-"
+                android:backgroundTint="#4285F4"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnAddSci"
+                style="@style/CalculatorButton"
+                android:text="+"
+                android:backgroundTint="#4285F4"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnEqualsSci"
+                style="@style/CalculatorButton"
+                android:text="="
+                android:backgroundTint="#34A853"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnSignSci"
+                style="@style/CalculatorButton"
+                android:text="±"
+                android:backgroundTint="#4A4A6A"
+                android:layout_marginEnd="0dp"/>
+        </LinearLayout>
+
+        <!-- Строка 7: Цифры 7,8,9 и 0 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <Button
+                android:id="@+id/btn7Sci"
+                style="@style/CalculatorButton"
+                android:text="7"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn8Sci"
+                style="@style/CalculatorButton"
+                android:text="8"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn9Sci"
+                style="@style/CalculatorButton"
+                android:text="9"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn0Sci"
+                style="@style/CalculatorButton"
+                android:text="0"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnDecimalSci"
+                style="@style/CalculatorButton"
+                android:text="."
+                android:backgroundTint="#4A4A6A"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnPercentSci2"
+                style="@style/CalculatorButton"
+                android:text="%"
+                android:backgroundTint="#4A4A6A"
+                android:layout_marginEnd="0dp"/>
+        </LinearLayout>
+
+        <!-- Строка 8: Цифры 1-6 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn1Sci"
+                style="@style/CalculatorButton"
+                android:text="1"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn2Sci"
+                style="@style/CalculatorButton"
+                android:text="2"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn3Sci"
+                style="@style/CalculatorButton"
+                android:text="3"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn4Sci"
+                style="@style/CalculatorButton"
+                android:text="4"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn5Sci"
+                style="@style/CalculatorButton"
+                android:text="5"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btn6Sci"
+                style="@style/CalculatorButton"
+                android:text="6"
+                android:layout_marginEnd="0dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

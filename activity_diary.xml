@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="#1a1a2e">
+
+    <!-- Навигационная панель -->
+    <LinearLayout
+        android:id="@+id/diaryNavPanel"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#16213e"
+        android:padding="0dp"
+        android:layout_margin="0dp"
+        android:gravity="center_vertical">
+
+        <ScrollView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:scrollbars="none"
+            android:padding="0dp"
+            android:layout_margin="0dp"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="0dp"
+                android:layout_margin="0dp">
+
+                <!-- ===== КНОПКА МЕНЮ (БЕКАП) - В САМОМ ВЕРХУ ===== -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="top|center_horizontal"
+                    android:paddingTop="8dp">
+
+                    <com.my.rnbarsic.VerticalButton
+                        android:id="@+id/navBtnMenu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" ☰ "
+                        android:textColor="#FFFFFF"
+                        android:textSize="24sp"
+                        android:padding="0dp"
+                        android:layout_margin="0dp"
+                        android:background="@null"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+
+                <!-- ===== ОСТАЛЬНЫЕ КНОПКИ ПО ЦЕНТРУ ===== -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <com.my.rnbarsic.VerticalButton
+                        android:id="@+id/navBtnYear"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" ГОД "
+                        android:textColor="#FFFFFF"
+                        android:textSize="24sp"
+                        android:padding="0dp"
+                        android:layout_margin="0dp"
+                        android:background="@null"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <com.my.rnbarsic.VerticalButton
+                        android:id="@+id/navBtnMonth"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" МЕСЯЦ "
+                        android:textColor="#FFFFFF"
+                        android:textSize="24sp"
+                        android:padding="0dp"
+                        android:layout_margin="0dp"
+                        android:background="@null"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <com.my.rnbarsic.VerticalButton
+                        android:id="@+id/navBtnWeek"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" НЕДЕЛЯ "
+                        android:textColor="#FFFFFF"
+                        android:textSize="24sp"
+                        android:padding="0dp"
+                        android:layout_margin="0dp"
+                        android:background="@null"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <com.my.rnbarsic.VerticalButton
+                        android:id="@+id/navBtnDay"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" ДЕНЬ "
+                        android:textColor="#FFFFFF"
+                        android:textSize="24sp"
+                        android:padding="0dp"
+                        android:layout_margin="0dp"
+                        android:background="@null"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                </LinearLayout>
+
+                <!-- Нижний отступ для баланса -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+    <!-- Содержимое -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/diary_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="#16213e"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+            android:title="📔 Ежедневник"
+            android:navigationIcon="?attr/homeAsUpIndicator"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <FrameLayout
+            android:id="@+id/diaryContentContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </LinearLayout>
+
+</LinearLayout>

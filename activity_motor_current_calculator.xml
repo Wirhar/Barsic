@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1a1a2e">
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#2a2a4a"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:paddingTop="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="16dp">
+
+            <!-- Заголовок -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚡ Расчёт параметров электродвигателя"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:padding="8dp"
+                android:background="#222244"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Тип двигателя -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ Тип двигателя:"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <Spinner
+                android:id="@+id/motorType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#222244"
+                android:padding="12dp"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Мощность -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ Мощность (кВт):"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/motorPower"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:hint="Введите мощность (кВт)"
+                android:text="5.5"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Напряжение -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ Напряжение (В):"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/motorVoltage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:hint="Введите напряжение (В)"
+                android:text="380"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Обороты -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔄 Обороты (об/мин):"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/motorSpeed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:hint="Введите обороты (об/мин)"
+                android:text="1500"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Частота сети (для переменного тока) -->
+            <TextView
+                android:id="@+id/frequencyLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ Частота сети (Гц):"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/motorFrequency"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:hint="Введите частоту сети (Гц)"
+                android:text="50"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- КПД -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ КПД (η, %):"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/motorEfficiency"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:hint="Введите КПД (%)"
+                android:text="87"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Коэффициент мощности (для переменного тока) -->
+            <TextView
+                android:id="@+id/cosphiLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ Коэффициент мощности (cos φ):"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/motorCosPhi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:hint="Введите cos φ"
+                android:text="0.86"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Ток возбуждения (для двигателей постоянного тока) -->
+            <TextView
+                android:id="@+id/excitationLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ Ток возбуждения (А):"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"
+                android:visibility="gone"/>
+
+            <EditText
+                android:id="@+id/motorExcitationCurrent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:hint="Введите ток возбуждения (А)"
+                android:text="0"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone"/>
+
+            <!-- Метод расчёта тока холостого хода -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ Метод расчёта тока ХХ:"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <Spinner
+                android:id="@+id/noLoadMethod"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#222244"
+                android:padding="12dp"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Коэффициент пускового тока -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ Коэффициент пускового тока:"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/motorStartupFactor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:hint="Коэффициент пускового тока (5-7)"
+                android:text="6.0"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Коэффициент перегрузки -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ Коэффициент перегрузки:"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/motorOverloadFactor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:hint="Коэффициент перегрузки (1.2-1.5)"
+                android:text="1.2"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Кнопка рассчета -->
+            <Button
+                android:id="@+id/btnMotorCalculate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚡ Рассчитать"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:backgroundTint="#4285F4"
+                android:padding="14dp"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"/>
+
+            <!-- Результат -->
+            <TextView
+                android:id="@+id/motorResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#34A853"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:padding="16dp"
+                android:background="#222244"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/motorDetailResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#888899"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:padding="8dp"
+                android:background="#1a1a2e"
+                android:layout_marginTop="4dp"/>
+
+            <!-- Рекомендации -->
+            <TextView
+                android:id="@+id/motorRecommendation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#FFD700"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:padding="16dp"
+                android:background="#333355"
+                android:layout_marginTop="8dp"
+                android:visibility="gone"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/player_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- SurfaceView -->
+    <com.my.rnbarsic.AspectRatioSurfaceView
+        android:id="@+id/surface_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center" />
+
+    <!-- Прогресс загрузки -->
+    <ProgressBar
+        android:id="@+id/loading_progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <!-- ===== ПАНЕЛЬ УПРАВЛЕНИЯ ===== -->
+    <!-- Важно: этот контейнер не перехватывает тапы (clickable=false, focusable=false) -->
+    <FrameLayout
+        android:id="@+id/controls_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="visible">
+
+        <!-- Верхняя панель — перехватывает тапы только на себе -->
+        <include
+            android:id="@+id/top_controls"
+            layout="@layout/video_player_top_controls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top" />
+
+        <!-- Нижняя панель — перехватывает тапы только на себе -->
+        <include
+            android:id="@+id/bottom_controls"
+            layout="@layout/video_player_bottom_controls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom" />
+
+        <!-- Центральная кнопка Play/Pause -->
+        <ImageButton
+            android:id="@+id/btn_center_play"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="center"
+            android:background="@android:color/transparent"
+            android:src="@android:drawable/ic_media_play"
+            android:scaleType="centerInside"
+            android:contentDescription="Play/Pause" />
+
+    </FrameLayout>
+
+</FrameLayout>

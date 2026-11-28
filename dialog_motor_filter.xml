@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:maxHeight="500dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Фильтр по параметрам"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Тип двигателя -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Тип двигателя"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:layout_marginTop="8dp" />
+
+        <Spinner
+            android:id="@+id/filter_type"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#333355"
+            android:padding="8dp" />
+
+        <!-- Мощность -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Мощность, кВт"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:layout_marginTop="8dp" />
+
+        <Spinner
+            android:id="@+id/filter_power"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#333355"
+            android:padding="8dp" />
+
+        <!-- Обороты -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Обороты, об/мин"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:layout_marginTop="8dp" />
+
+        <Spinner
+            android:id="@+id/filter_rpm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#333355"
+            android:padding="8dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#333355"
+            android:layout_marginVertical="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Фильтр по размерам"
+            android:textColor="#888888"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Диаметр вала -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Диаметр вала, мм"
+            android:textColor="#888888"
+            android:textSize="12sp" />
+
+        <Spinner
+            android:id="@+id/filter_shaft_diameter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#333355"
+            android:padding="8dp" />
+
+        <!-- Высота центра -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Высота центра, мм"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:layout_marginTop="8dp" />
+
+        <Spinner
+            android:id="@+id/filter_center_height"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#333355"
+            android:padding="8dp" />
+
+        <!-- Диаметр фланца -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Диаметр фланца, мм"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:layout_marginTop="8dp" />
+
+        <Spinner
+            android:id="@+id/filter_flange_diameter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#333355"
+            android:padding="8dp" />
+
+        <!-- Ширина между отверстиями -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ширина между отв., мм"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:layout_marginTop="8dp" />
+
+        <Spinner
+            android:id="@+id/filter_mounting_hole_width"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#333355"
+            android:padding="8dp" />
+
+        <!-- Длина между отверстиями -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Длина между отв., мм"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:layout_marginTop="8dp" />
+
+        <Spinner
+            android:id="@+id/filter_mounting_hole_length"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#333355"
+            android:padding="8dp" />
+
+    </LinearLayout>
+
+</ScrollView>

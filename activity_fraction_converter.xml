@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1a1a2e">
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#2a2a4a"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Заголовок -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📐 Конвертер дробей"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:padding="12dp"
+                android:background="#222244"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Знаменатель исходной дроби -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📊 Знаменатель исходной дроби:"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/sourceDenominator"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:hint="Введите знаменатель (например, 12)"
+                android:text="12"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:fontFamily="monospace"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Десятичное значение -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔢 Десятичное значение:"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/decimalValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:hint="Введите десятичное значение (например, 0.213)"
+                android:text="0.213"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:fontFamily="monospace"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Целевой знаменатель -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📊 Целевой знаменатель:"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/targetDenominator"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:hint="Введите целевой знаменатель (например, 10)"
+                android:text="10"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:fontFamily="monospace"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Кнопка конвертации -->
+            <Button
+                android:id="@+id/btnConvert"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🔄 Конвертировать"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:backgroundTint="#4285F4"
+                android:padding="14dp"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"/>
+
+            <!-- Результат -->
+            <TextView
+                android:id="@+id/resultText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#34A853"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:padding="16dp"
+                android:background="#222244"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/detailResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#888899"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:padding="8dp"
+                android:background="#1a1a2e"
+                android:layout_marginTop="4dp"/>
+
+            <!-- Примеры -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="💡 Примеры:"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="• 12 → 0.213 → 10 = 0.2556000\n• 8 → 0.125 → 10 = 0.1000000\n• 6 → 0.333 → 12 = 0.1665000"
+                android:textColor="#666688"
+                android:textSize="13sp"
+                android:background="#222244"
+                android:padding="12dp"
+                android:fontFamily="monospace"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

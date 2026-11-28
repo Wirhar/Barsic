@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1a1a2e">
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#2a2a4a"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:paddingTop="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="16dp">
+
+            <!-- Заголовок -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🔌 Расчёт сечения кабеля"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:padding="8dp"
+                android:background="#222244"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Режим расчёта -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📐 Режим расчёта:"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <Spinner
+                android:id="@+id/calculationMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#222244"
+                android:padding="12dp"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Ток нагрузки или допустимый ток (в зависимости от режима) -->
+            <TextView
+                android:id="@+id/currentLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ Ток нагрузки (А):"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/cableCurrent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:hint="Введите ток (А)"
+                android:text="25"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Напряжение -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ Напряжение (В):"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/cableVoltage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:hint="Введите напряжение (В)"
+                android:text="220"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Длина кабеля -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📏 Длина кабеля (м):"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/cableLength"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:hint="Введите длину кабеля (м)"
+                android:text="50"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Материал жилы -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔧 Материал жилы:"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <Spinner
+                android:id="@+id/cableMaterial"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#222244"
+                android:padding="12dp"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Способ прокладки -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📦 Способ прокладки:"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <Spinner
+                android:id="@+id/cableInstallation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#222244"
+                android:padding="12dp"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Применение -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🏭 Применение:"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <Spinner
+                android:id="@+id/cableApplication"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#222244"
+                android:padding="12dp"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Допустимая потеря напряжения -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📉 Потеря напряжения (%):"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/cableVoltageDrop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:hint="Допустимая потеря напряжения (%)"
+                android:text="5"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Температура среды -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🌡️ Температура среды (°C):"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/cableAmbientTemp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:hint="Температура окружающей среды"
+                android:text="25"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Коэффициент пускового тока (скрыт по умолчанию) -->
+            <TextView
+                android:id="@+id/startupLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ Коэффициент пускового тока:"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"
+                android:visibility="gone"/>
+
+            <EditText
+                android:id="@+id/cableStartupFactor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:hint="Кратность пускового тока (5-7)"
+                android:text=""
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone"/>
+
+            <!-- Мощность (опционально) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ Мощность (кВт, опционально):"
+                android:textColor="#88ccff"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/cablePower"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:hint="Введите мощность (кВт)"
+                android:text=""
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666688"
+                android:background="#222244"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Кнопки -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <Button
+                    android:id="@+id/btnCableCalculate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="🔌 Рассчитать сечение"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:backgroundTint="#4285F4"
+                    android:padding="14dp"
+                    android:layout_marginEnd="4dp"
+                    android:fontFamily="sans-serif-medium"/>
+
+                <Button
+                    android:id="@+id/btnCalcPower"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="📊 Расчёт мощности"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:backgroundTint="#34A853"
+                    android:padding="14dp"
+                    android:layout_marginStart="4dp"
+                    android:fontFamily="sans-serif-medium"/>
+
+            </LinearLayout>
+
+            <!-- Результат -->
+            <TextView
+                android:id="@+id/cableResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#34A853"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:padding="16dp"
+                android:background="#222244"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/cableDetailResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#888899"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:padding="8dp"
+                android:background="#1a1a2e"
+                android:layout_marginTop="4dp"/>
+
+            <!-- Рекомендации -->
+            <TextView
+                android:id="@+id/cableRecommendation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#FFD700"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:padding="16dp"
+                android:background="#333355"
+                android:layout_marginTop="8dp"
+                android:visibility="gone"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>
